@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solomon FX — Gold Mentorship & Signals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#0e2119;
+    --deep-2:#122a20;
+    --gold:#d3a537;
+    --gold-bright:#e9c158;
+    --ivory:#f4efe2;
+    --ivory-dim: rgba(244,239,226,0.66);
+    --line: rgba(244,239,226,0.13);
+    --clay:#c96a4b;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--deep); color:var(--ivory);
+    font-family:'Manrope', sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+  ::selection{ background:var(--gold); color:var(--deep); }
+  a{ color:inherit; }
+  .wrap{ max-width:1140px; margin:0 auto; padding:0 32px; }
+
+  header.top{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:28px 32px; max-width:1140px; margin:0 auto;
+  }
+  .brand{ font-family:'Space Mono', monospace; font-size:13px; letter-spacing:0.08em; color:var(--gold-bright); }
+  nav.top-links{ display:flex; gap:26px; font-size:14px; }
+  nav.top-links a{ text-decoration:none; color:var(--ivory-dim); transition:color .2s; }
+  nav.top-links a:hover{ color:var(--gold-bright); }
+  @media (max-width:640px){ nav.top-links{ display:none; } }
+
+  /* hero */
+  .hero{ padding:60px 0 30px; text-align:left; }
+  .flag-row{
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--ivory-dim);
+  }
+  .flag-row::before{ content:'●'; color:var(--clay); font-size:10px; }
+
+  h1{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(42px,6.4vw,80px);
+    line-height:1.02; margin:0 0 28px; max-width:15ch;
+  }
+  h1 .hl{ color:var(--gold-bright); font-style:italic; font-weight:500; }
+
+  .hero-sub{ display:grid; grid-template-columns:1.3fr 0.9fr; gap:50px; align-items:end; }
+  @media (max-width:860px){ .hero-sub{ grid-template-columns:1fr; } }
+  .hero p.lede{ font-size:17px; line-height:1.7; color:var(--ivory-dim); max-width:52ch; margin:0 0 30px; }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{ font-size:14.5px; font-weight:700; padding:15px 26px; border-radius:3px; text-decoration:none; display:inline-flex; gap:8px; transition:transform .15s ease; }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{ background:var(--gold-bright); color:var(--deep); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ivory); }
+
+  .credential-box{
+    border:1px solid var(--line); border-radius:4px; padding:24px;
+    background:var(--deep-2);
+  }
+  .credential-box .num{ font-family:'Space Mono', monospace; font-size:38px; color:var(--gold-bright); line-height:1; }
+  .credential-box .lbl{ font-size:13px; color:var(--ivory-dim); margin-top:8px; }
+  .credential-box hr{ border:none; border-top:1px solid var(--line); margin:18px 0; }
+
+  /* map signature */
+  section.map{ padding:100px 0 90px; border-top:1px solid var(--line); }
+  .map-head{ max-width:640px; margin-bottom:50px; }
+  .map-head span.eyebrow{ font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-bright); }
+  .map-head h2{ font-family:'Fraunces', serif; font-weight:600; font-size:38px; margin:14px 0 0; line-height:1.15; }
+
+  .map-card{ border:1px solid var(--line); border-radius:6px; padding:30px; background:var(--deep-2); }
+  svg.worldmap{ width:100%; height:auto; display:block; }
+  .map-legend{ display:flex; gap:28px; flex-wrap:wrap; margin-top:22px; font-family:'Space Mono', monospace; font-size:12px; color:var(--ivory-dim); }
+  .map-legend .dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--gold-bright); margin-right:7px; }
+
+  /* program */
+  section.program{ padding:90px 0; border-top:1px solid var(--line); background:var(--deep-2); }
+  .program-head{ max-width:600px; margin-bottom:48px; }
+  .program-head span.eyebrow{ font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-bright); }
+  .program-head h2{ font-family:'Fraunces', serif; font-weight:600; font-size:36px; margin:14px 0 0; }
+  .tier-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+  @media (max-width:820px){ .tier-grid{ grid-template-columns:1fr; } }
+  .tier{ background:var(--deep-2); padding:34px 28px; }
+  .tier .tag{ font-family:'Space Mono', monospace; font-size:11px; color:var(--gold-bright); text-transform:uppercase; letter-spacing:0.1em; }
+  .tier h3{ font-family:'Fraunces', serif; font-size:23px; font-weight:600; margin:14px 0 12px; }
+  .tier p{ font-size:14px; color:var(--ivory-dim); line-height:1.65; margin:0 0 20px; }
+  .tier .price{ font-family:'Space Mono', monospace; font-size:15px; color:var(--ivory); }
+  .tier.featured{ background:#173226; }
+
+  /* results strip */
+  section.results{ padding:90px 0; border-top:1px solid var(--line); }
+  .results-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; flex-wrap:wrap; gap:14px; }
+  .results-head h2{ font-family:'Fraunces', serif; font-weight:600; font-size:32px; margin:0; }
+  .results-head span{ font-size:13px; color:var(--ivory-dim); max-width:34ch; }
+  .quote-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:820px){ .quote-row{ grid-template-columns:1fr; } }
+  .quote{ border-left:2px solid var(--gold); padding-left:18px; }
+  .quote p{ font-family:'Fraunces', serif; font-style:italic; font-size:17px; line-height:1.5; margin:0 0 12px; color:var(--ivory); }
+  .quote .who{ font-family:'Space Mono', monospace; font-size:11.5px; color:var(--ivory-dim); text-transform:uppercase; letter-spacing:0.05em; }
+
+  /* apply */
+  section.apply{ padding:100px 0 110px; border-top:1px solid var(--line); background:var(--deep-2); }
+  .apply-inner{ max-width:660px; }
+  .apply h2{ font-family:'Fraunces', serif; font-weight:600; font-style:italic; font-size:42px; margin:0 0 20px; line-height:1.1; }
+  .apply p{ font-size:16px; color:var(--ivory-dim); line-height:1.7; margin:0 0 32px; max-width:54ch; }
+
+  footer{ border-top:1px solid var(--line); padding:34px 0 50px; }
+  .foot-inner{ display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .foot-inner p{ font-size:12px; color:var(--ivory-dim); opacity:0.6; max-width:52ch; line-height:1.6; margin:0; }
+  .foot-brand{ font-family:'Space Mono', monospace; font-size:12px; color:var(--gold-bright); letter-spacing:0.08em; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">SOLOMON FX · MENTORSHIP</div>
+  <nav class="top-links">
+    <a href="#reach">Global Reach</a>
+    <a href="#program">The Program</a>
+    <a href="#apply">Apply</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="flag-row">Nigeria — United States · Full-time Gold Trader &amp; Fund Manager</div>
+    <h1>I turned gold charts into <span class="hl">financial freedom.</span> Now I show you the same road.</h1>
+    <div class="hero-sub">
+      <div>
+        <p class="lede">1,000+ students across three continents have gone through the program — from opening their first demo account to trading funded capital on XAUUSD. No hype, no "get rich by Friday." Just the same structure I use every day, taught properly.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#apply">Apply for mentorship →</a>
+          <a class="btn btn-ghost" href="#program">See the packages</a>
+        </div>
+      </div>
+      <div class="credential-box">
+        <div class="num">1,000+</div>
+        <div class="lbl">Students mentored worldwide</div>
+        <hr>
+        <div class="num">6 yrs</div>
+        <div class="lbl">Full-time gold trading &amp; fund management</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="map" id="reach">
+  <div class="wrap">
+    <div class="map-head">
+      <span class="eyebrow">Signature — Where the students are</span>
+      <h2>Not a local following. A trading floor spread across every timezone.</h2>
+    </div>
+    <div class="map-card">
+      <svg class="worldmap" viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- simplified continent silhouettes as soft dot fields -->
+        <g fill="#f4efe2" fill-opacity="0.10">
+          <!-- N America -->
+          <ellipse cx="150" cy="130" rx="90" ry="65"/>
+          <!-- S America -->
+          <ellipse cx="230" cy="270" rx="45" ry="70"/>
+          <!-- Europe -->
+          <ellipse cx="460" cy="105" rx="55" ry="38"/>
+          <!-- Africa -->
+          <ellipse cx="480" cy="230" rx="65" ry="90"/>
+          <!-- Asia -->
+          <ellipse cx="650" cy="140" rx="110" ry="70"/>
+          <!-- Oceania -->
+          <ellipse cx="760" cy="300" rx="45" ry="30"/>
+        </g>
+
+        <!-- student pulse markers, denser near Africa (Nigeria hub) and N America -->
+        <g fill="#e9c158">
+          <circle cx="470" cy="225" r="5"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></circle>
+          <circle cx="495" cy="245" r="3.5"/>
+          <circle cx="455" cy="255" r="3.5"/>
+          <circle cx="480" cy="200" r="3"/>
+          <circle cx="140" cy="120" r="5"><animate attributeName="opacity" values="1;0.3;1" dur="3.1s" repeatCount="indefinite"/></circle>
+          <circle cx="170" cy="145" r="3.5"/>
+          <circle cx="120" cy="155" r="3"/>
+          <circle cx="460" cy="100" r="4"><animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/></circle>
+          <circle cx="480" cy="115" r="3"/>
+          <circle cx="640" cy="135" r="4"><animate attributeName="opacity" values="1;0.3;1" dur="2.8s" repeatCount="indefinite"/></circle>
+          <circle cx="670" cy="155" r="3"/>
+          <circle cx="225" cy="260" r="3.5"/>
+          <circle cx="755" cy="295" r="3"/>
+        </g>
+
+        <text x="440" y="330" font-family="Space Mono, monospace" font-size="12" fill="#f4efe2" fill-opacity="0.55">Lagos · Abuja · London · Toronto · Dubai · Manila — every session, someone's opening a chart.</text>
+      </svg>
+      <div class="map-legend">
+        <span><span class="dot"></span>Active student</span>
+        <span>West Africa: largest concentration</span>
+        <span>North America &amp; Europe: growing fastest</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="program" id="program">
+  <div class="wrap">
+    <div class="program-head">
+      <span class="eyebrow">The Program</span>
+      <h2>Pick your package — every one includes live signals.</h2>
+    </div>
+    <div class="tier-grid">
+      <div class="tier">
+        <div class="tag">Starter</div>
+        <h3>Signals Only</h3>
+        <p>Daily XAUUSD entries with SL/TP, sent straight to your phone. Built for traders who already know the basics and want the calls.</p>
+        <div class="price">Monthly access</div>
+      </div>
+      <div class="tier featured">
+        <div class="tag">Most joined</div>
+        <h3>Full Mentorship</h3>
+        <p>Live classes, my full gold strategy, one-on-one chart reviews, and signals — the same package that got the last cohort funded.</p>
+        <div class="price">All Package + Signals</div>
+      </div>
+      <div class="tier">
+        <div class="tag">Advanced</div>
+        <h3>Fund Manager Track</h3>
+        <p>For students ready to manage capital — prop firm prep, risk management for bigger accounts, and direct access to me.</p>
+        <div class="price">By application</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="wrap">
+    <div class="results-head">
+      <h2>What the last cohort said</h2>
+      <span>Real language from students who went through the program, shared with permission.</span>
+    </div>
+    <div class="quote-row">
+      <div class="quote">
+        <p>"I stopped revenge trading gold after week two. That alone paid for the mentorship."</p>
+        <div class="who">Student, Starter → Mentorship</div>
+      </div>
+      <div class="quote">
+        <p>"First time I actually understood why my stop loss kept getting hit. It was never the level, it was my sizing."</p>
+        <div class="who">Student, Full Mentorship</div>
+      </div>
+      <div class="quote">
+        <p>"Passed my first funded challenge on the second attempt using the exact rules from class."</p>
+        <div class="who">Student, Fund Manager Track</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="apply" id="apply">
+  <div class="wrap apply-inner">
+    <h2>1,000 students in. There's room for one more.</h2>
+    <p>Tell me where you're at — total beginner, already trading but stuck, or ready for funded capital — and I'll point you to the right package. No generic sales call, just a straight answer.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Apply on WhatsApp →</a>
+      <a class="btn btn-ghost" href="#">Join free signal channel</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">@KVNGSOLZFX</div>
+    <p>Trading gold and forex carries substantial risk of loss. Past student results and signal performance do not guarantee future outcomes. This is not financial advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>
